@@ -11,103 +11,25 @@
         :root {
             --primary-color: #0077b6;
             --secondary-color: #00b4d8;
+            --success-color: #198754;
             --light-bg: #f8f9fa;
             --border-color: #dee2e6;
-            --success-color: #198754;
         }
-
-        body {
-            font-family: 'Kanit', sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            width: 100%;
-            max-width: 1400px;
-            margin: 0 auto;
-            background-color: #ffffff;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-        }
-        h1 { text-align: center; color: var(--primary-color); margin-bottom: 20px; }
-        
-        /* View Navigation Tabs */
-        .view-nav {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 25px;
-            border-bottom: 2px solid var(--border-color);
-        }
-        .view-nav button {
-            padding: 12px 25px;
-            font-family: 'Kanit', sans-serif;
-            font-size: 1.1em;
-            font-weight: bold;
-            border: none;
-            background-color: transparent;
-            cursor: pointer;
-            transition: color 0.3s, border-bottom 0.3s;
-            color: #6c757d;
-            border-bottom: 3px solid transparent;
-            margin-bottom: -2px; /* Align with container border */
-        }
-        .view-nav button.active {
-            color: var(--primary-color);
-            border-bottom: 3px solid var(--primary-color);
-        }
-        
-        /* General Controls Styling */
-        .controls-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 25px;
-            padding: 15px;
-            background-color: var(--light-bg);
-            border-radius: 8px;
-            gap: 20px;
-        }
+        body { font-family: 'Kanit', sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; }
+        .container { width: 100%; max-width: 1400px; margin: 0 auto; background-color: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+        h1 { text-align: center; color: var(--primary-color); display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; flex-grow: 1; }
+        #settings-button { background-color: #6c757d; color: white; font-family: 'Kanit', sans-serif; font-size: 1em; font-weight: bold; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: background-color 0.3s; }
+        #settings-button:hover { background-color: #5a6268; }
+        #year-selector { font-family: 'Kanit', sans-serif; font-size: 1em; font-weight: bold; width: 110px; padding: 5px; border: 1px solid var(--border-color); border-radius: 5px; text-align: center; color: var(--primary-color); background-color: white; }
+        .view-nav { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 25px; border-bottom: 2px solid var(--border-color); }
+        .view-nav button { padding: 12px 25px; font-family: 'Kanit', sans-serif; font-size: 1.1em; font-weight: bold; border: none; background-color: transparent; cursor: pointer; transition: color 0.3s, border-bottom 0.3s; color: #6c757d; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+        .view-nav button.active { color: var(--primary-color); border-bottom: 3px solid var(--primary-color); }
+        .controls-container { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; margin-bottom: 25px; padding: 15px; background-color: var(--light-bg); border-radius: 8px; gap: 20px; }
         .controls-container label { font-weight: bold; color: var(--primary-color); }
-        .controls-container select {
-            padding: 8px 12px;
-            font-family: 'Kanit', sans-serif;
-            font-size: 1em;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-        }
-
-        /* Name Inputs */
-        .name-inputs-container { padding: 20px; background-color: #eaf6f9; border-radius: 8px; margin-bottom: 15px; }
-        .name-inputs-title { font-weight: bold; font-size: 1.2em; color: var(--primary-color); margin-bottom: 15px; }
-        .name-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; }
-        .input-group label { font-weight: bold; margin-bottom: 5px; color: var(--primary-color); font-size: 0.9em; }
-        .input-group input { padding: 10px; border: 1px solid #bde0fe; border-radius: 5px; font-family: 'Kanit', sans-serif; font-size: 16px; }
-
-        /* Share Button */
-        .share-container { text-align: center; margin-bottom: 25px; }
-        #share-button {
-            background-color: var(--success-color);
-            color: white;
-            font-family: 'Kanit', sans-serif;
-            font-size: 1.1em;
-            font-weight: bold;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-        #share-button:hover { background-color: #157347; }
-
-        /* View Containers */
+        .controls-container select { padding: 8px 12px; font-family: 'Kanit', sans-serif; font-size: 1em; border-radius: 5px; border: 1px solid #ccc; width: auto; }
         .view { display: none; }
         .view.active { display: block; }
-
-        /* Yearly View */
         #yearly-view .year-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
         .month-container { border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; }
         .month-header { text-align: center; font-weight: bold; font-size: 1.2em; margin-bottom: 10px; color: var(--primary-color); }
@@ -116,173 +38,180 @@
         .calendar-grid .day-cell { height: 35px; border: 1px solid #eee; text-align: center; font-size: 0.8em; position: relative; }
         .day-cell .day-number { position: absolute; top: 2px; left: 4px; }
         .day-cell .duty-marker { font-weight: bold; display: flex; justify-content: center; align-items: center; height: 100%; border-radius: 3px; }
-
-        /* Monthly & Summary View */
         .table-responsive { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; }
         th, td { border: 1px solid #ddd; padding: 12px 8px; text-align: center; font-size: 14px; white-space: nowrap; }
         th { background-color: var(--primary-color); color: white; font-weight: bold; }
         .weekend-row { background-color: #fffbeb !important; }
-        #summary-view th, #summary-view td { font-size: 1.1em; padding: 14px; } /* Larger font for summary */
-        
-        /* Weekly View */
+        #summary-view th, #summary-view td { font-size: 1.1em; padding: 14px; }
         #weekly-view table { table-layout: fixed; }
         #weekly-view th, #weekly-view td { white-space: normal; padding: 10px; }
         #weekly-view .duty-label { font-weight: bold; text-align: right; background-color: var(--light-bg); }
-
-        /* Legend */
         .legend { margin-top: 25px; display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
         .legend-item { display: flex; align-items: center; font-size: 14px; }
         .legend-color { width: 18px; height: 18px; margin-right: 8px; border-radius: 4px; }
-        
-        .role-screener { background-color: #caf0f8; } .role-ipd { background-color: #fec8a1; }
-        .role-checker { background-color: #ffb3c1; } .role-dispense { background-color: #d9f99d; }
-        .role-other { background-color: #e5e7eb; }
+        .role-color-0 { background-color: #caf0f8; } .role-color-1 { background-color: #fec8a1; }
+        .role-color-2 { background-color: #ffb3c1; } .role-color-3 { background-color: #d9f99d; }
+        .role-color-4 { background-color: #e5e7eb; } .role-color-5 { background-color: #cce5ff; }
+        .role-color-6 { background-color: #d4edda; } .role-color-7 { background-color: #f8d7da; }
+        .role-color-8 { background-color: #fff3cd; } .role-color-9 { background-color: #d1ecf1; }
+
+        /* Modal Styles */
+        .modal-overlay { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); }
+        .modal-content { background-color: #fff; margin: 5% auto; padding: 30px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.2); width: 90%; max-width: 800px; position: relative; }
+        .modal-close { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .modal-close:hover, .modal-close:focus { color: black; text-decoration: none; }
+        .modal-content h2 { margin: 0 0 15px 0; font-size: 1.5em; color: var(--primary-color); }
+        .management-section { margin-bottom: 25px; padding: 20px; border: 1px solid #bde0fe; background-color: #f7fcff; border-radius: 8px; }
+        .personnel-controls { display: flex; justify-content: center; align-items: center; gap: 15px; }
+        .personnel-controls label { font-weight: bold; }
+        .personnel-controls input[type="number"] { width: 70px; padding: 8px; font-family: 'Kanit', sans-serif; font-size: 1em; border-radius: 5px; border: 1px solid #ccc; }
+        .duty-management-note { text-align: center; color: #555; font-size: 0.9em; margin-top: 10px; }
+        #duty-inputs-grid, #name-inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 15px; }
+        .input-group label { font-weight: bold; margin-bottom: 5px; color: var(--primary-color); font-size: 0.9em; }
+        .input-group input { padding: 10px; border: 1px solid #bde0fe; border-radius: 5px; font-family: 'Kanit', sans-serif; font-size: 16px; width: 100%; box-sizing: border-box; }
+        .action-button { background-color: var(--secondary-color); color: white; font-family: 'Kanit', sans-serif; font-size: 1em; font-weight: bold; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: background-color 0.3s; }
+        .action-button:hover { background-color: #0096c7; }
+        .generate-link-container { text-align: center; margin-top: 30px; }
+        #generate-link-button { background-color: var(--success-color); font-size: 1.2em; padding: 15px 30px; }
+        #generate-link-button:hover { background-color: #157347; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🗓️ ตารางหมุนเวียนหน้าที่เภสัชกร ปี 2569</h1>
-        
-        <div class="name-inputs-container">
-            <div class="name-inputs-title">กรอกชื่อเภสัชกร (ข้อมูลจะอัปเดตทุกมุมมอง)</div>
-            <div class="name-inputs">
-                <div class="input-group"><label>เภสัชกร 1:</label><input type="text" class="pharmacist-name" data-id="ph1" value="ภก. A"></div>
-                <div class="input-group"><label>เภสัชกร 2:</label><input type="text" class="pharmacist-name" data-id="ph2" value="ภก. B"></div>
-                <div class="input-group"><label>เภสัชกร 3:</label><input type="text" class="pharmacist-name" data-id="ph3" value="ภก. C"></div>
-                <div class="input-group"><label>เภสัชกร 4:</label><input type="text" class="pharmacist-name" data-id="ph4" value="ภก. D"></div>
-                <div class="input-group"><label>เภสัชกร 5:</label><input type="text" class="pharmacist-name" data-id="ph5" value="ภก. E"></div>
-                <div class="input-group"><label>เภสัชกร 6:</label><input type="text" class="pharmacist-name" data-id="ph6" value="ภก. F"></div>
-            </div>
+        <div class="header">
+            <h1>
+                <span>🗓️ ตารางหมุนเวียนหน้าที่เภสัชกร ปี พ.ศ.</span>
+                <select id="year-selector"></select>
+            </h1>
+            <button id="settings-button">⚙️ ตั้งค่าตารางเวร</button>
         </div>
         
-        <div class="share-container">
-            <button id="share-button">🔗 สร้างลิงก์สำหรับแชร์</button>
+        <div id="main-content">
+            <div class="view-nav">
+                <button id="nav-yearly" class="active">ภาพรวมรายปี</button>
+                <button id="nav-monthly">ภาพรวมรายเดือน</button>
+                <button id="nav-weekly">ภาพรวมรายสัปดาห์</button>
+                <button id="nav-summary">สรุปภาพรวม</button>
+            </div>
+            
+            <div id="yearly-view" class="view active">
+                 <div class="controls-container"><label for="yearly-pharmacist-selector">แสดงหน้าที่ของ:</label><select id="yearly-pharmacist-selector"></select></div>
+                 <div class="year-grid" id="yearly-grid"></div>
+            </div>
+            <div id="monthly-view" class="view">
+                 <div class="controls-container"><label for="monthly-selector">เลือกเดือน:</label><select id="monthly-selector"></select></div>
+                 <div class="table-responsive"><table><thead id="monthly-table-header"></thead><tbody id="monthly-table-body"></tbody></table></div>
+            </div>
+            <div id="weekly-view" class="view">
+                 <div class="controls-container"><label for="weekly-selector">เลือกสัปดาห์:</label><select id="weekly-selector"></select></div>
+                 <div class="table-responsive"><table id="weekly-table"></table></div>
+            </div>
+            <div id="summary-view" class="view"><div class="table-responsive"><table id="summary-table"></table></div></div>
+            <div class="legend"></div>
         </div>
+    </div>
 
-        <div class="view-nav">
-            <button id="nav-yearly" class="active">ภาพรวมรายปี</button>
-            <button id="nav-monthly">ภาพรวมรายเดือน</button>
-            <button id="nav-weekly">ภาพรวมรายสัปดาห์</button>
-            <button id="nav-summary">สรุปภาพรวม</button>
-        </div>
-
-        <!-- Yearly View -->
-        <div id="yearly-view" class="view active">
-            <div class="controls-container">
-                <label for="yearly-pharmacist-selector">แสดงหน้าที่ของ:</label>
-                <select id="yearly-pharmacist-selector"></select>
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>⚙️ ตั้งค่าตารางเวร</h2>
+            <div class="management-section">
+                <h2>1. กำหนดจำนวนและหน้าที่</h2>
+                <div class="personnel-controls">
+                    <label for="pharmacist-count">จำนวนเภสัชกร:</label>
+                    <input type="number" id="pharmacist-count" min="1" value="6">
+                    <button id="update-personnel-button" class="action-button">อัปเดต</button>
+                </div>
+                <div class="duty-management-note">หมายเหตุ: จำนวนหน้าที่ต้องเท่ากับจำนวนเภสัชกรเสมอ</div>
+                <div id="duty-inputs-grid"></div>
             </div>
-            <div class="year-grid" id="yearly-grid"></div>
-        </div>
-
-        <!-- Monthly View -->
-        <div id="monthly-view" class="view">
-            <div class="controls-container">
-                <label for="monthly-selector">เลือกเดือน:</label>
-                <select id="monthly-selector"></select>
+            <div class="management-section">
+                <h2>2. กรอกชื่อเภสัชกร</h2>
+                <div id="name-inputs-grid"></div>
             </div>
-            <div class="table-responsive">
-                <table>
-                    <thead id="monthly-table-header"></thead>
-                    <tbody id="monthly-table-body"></tbody>
-                </table>
+            <div class="generate-link-container">
+                <button id="generate-link-button" class="action-button">💾 บันทึกและสร้างลิงก์ใหม่</button>
             </div>
-        </div>
-
-        <!-- Weekly View -->
-        <div id="weekly-view" class="view">
-             <div class="controls-container">
-                <label for="weekly-selector">เลือกสัปดาห์:</label>
-                <select id="weekly-selector"></select>
-            </div>
-            <div class="table-responsive">
-                <table id="weekly-table"></table>
-            </div>
-        </div>
-        
-        <!-- Summary View -->
-        <div id="summary-view" class="view">
-             <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>เภสัชกร</th>
-                            <th>Screener</th>
-                            <th>IPD</th>
-                            <th>Checker</th>
-                            <th>Dispense</th>
-                            <th>Other</th>
-                        </tr>
-                    </thead>
-                    <tbody id="summary-table-body">
-                        <!-- Summary data will be generated here -->
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="legend">
-             <div class="legend-item"><div class="legend-color role-screener"></div>Screener</div>
-             <div class="legend-item"><div class="legend-color role-ipd"></div>IPD</div>
-             <div class="legend-item"><div class="legend-color role-checker"></div>Checker</div>
-             <div class="legend-item"><div class="legend-color role-dispense"></div>Dispense</div>
-             <div class="legend-item"><div class="legend-color role-other"></div>Other</div>
         </div>
     </div>
 
     <script>
-        // --- CONFIG & DATA ---
-        const YEAR = 2026;
+        // --- GLOBAL STATE ---
         const THAI_MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
         const THAI_DAYS_SHORT = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
         const THAI_DAYS_FULL = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
-        const DUTY_ABBR = { 'Screener': 'Scr', 'IPD': 'IPD', 'Checker': 'Chk', 'Dispense 1': 'Dis', 'Dispense 2': 'Dis', 'Other': 'Oth' };
-        const roles = { 'Screener': 'role-screener', 'IPD': 'role-ipd', 'Checker': 'role-checker', 'Dispense 1': 'role-dispense', 'Dispense 2': 'role-dispense', 'Other': 'role-other' };
-        const scheduleMatrix = [
-            ['Screener',   'IPD',        'Dispense 1', 'Checker',    'Other',      'Dispense 2'], ['Dispense 2', 'Screener',   'IPD',        'Dispense 1', 'Checker',    'Other'     ],
-            ['Other',      'Dispense 2', 'Screener',   'IPD',        'Dispense 1', 'Checker'   ], ['Checker',    'Other',      'Dispense 2', 'Screener',   'IPD',        'Dispense 1'],
-            ['Dispense 1', 'Checker',    'Other',      'Dispense 2', 'Screener',   'IPD'       ], ['IPD',        'Dispense 1', 'Checker',    'Other',      'Dispense 2', 'Screener'  ]
-        ];
+        const COLOR_PALETTE = ['role-color-0', 'role-color-1', 'role-color-2', 'role-color-3', 'role-color-4', 'role-color-5', 'role-color-6', 'role-color-7', 'role-color-8', 'role-color-9'];
+        let pharmacistCount = 0;
+        let duties = [];
+        let pharmacistNames = [];
+        let scheduleMatrix = [];
 
         // --- DOM ELEMENTS ---
-        const nameInputs = document.querySelectorAll('.pharmacist-name');
+        const yearSelector = document.getElementById('year-selector');
         const views = document.querySelectorAll('.view');
         const navButtons = document.querySelectorAll('.view-nav button');
-        const shareButton = document.getElementById('share-button');
+        const settingsModal = document.getElementById('settings-modal');
+        const settingsButton = document.getElementById('settings-button');
+        const closeModalButton = document.querySelector('.modal-close');
+        const personnelCountInput = document.getElementById('pharmacist-count');
+        const personnelUpdateButton = document.getElementById('update-personnel-button');
+        const dutyInputsGrid = document.getElementById('duty-inputs-grid');
+        const nameInputsGrid = document.getElementById('name-inputs-grid');
+        const generateLinkButton = document.getElementById('generate-link-button');
 
-        // --- UTILITY FUNCTIONS ---
-        function getWeekNumber(d) {
+        // --- CORE FUNCTIONS ---
+        function generateScheduleMatrix() { 
+            let newMatrix = [];
+            let currentRow = [...duties];
+            for (let i = 0; i < duties.length; i++) {
+                newMatrix.push([...currentRow]);
+                const lastElement = currentRow.pop();
+                currentRow.unshift(lastElement);
+            }
+            scheduleMatrix = newMatrix;
+        }
+        function getWeekNumber(d) { 
             d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
             d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
             const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
             return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
         }
-
-        function getPharmacistDutyForDate(date, allNames) {
+        function getPharmacistDutyForDate(date) {
+            if (scheduleMatrix.length === 0 || pharmacistNames.length === 0) return null;
             const dayOfWeek = date.getDay();
             if (dayOfWeek === 0 || dayOfWeek === 6) return null;
             const weekNumber = getWeekNumber(date);
             const rotationIndex = (weekNumber - 1) % scheduleMatrix.length;
             const weekSchedule = scheduleMatrix[rotationIndex];
-            const duties = {};
-            weekSchedule.forEach((duty, phIndex) => { duties[duty] = allNames[phIndex]; });
-            return duties;
+            const dutyMap = {};
+            weekSchedule.forEach((duty, phIndex) => { 
+                if (phIndex < pharmacistNames.length) {
+                    dutyMap[duty] = pharmacistNames[phIndex];
+                }
+            });
+            return dutyMap;
         }
 
-        // --- VIEW SWITCHING ---
-        function switchView(viewId) {
+        // --- VIEW & UI LOGIC ---
+        function switchView(viewId) { 
             views.forEach(view => view.classList.remove('active'));
             document.getElementById(viewId).classList.add('active');
             navButtons.forEach(btn => btn.classList.remove('active'));
             document.getElementById(`nav-${viewId.split('-')[0]}`).classList.add('active');
         }
+        function getRoleClass(dutyKey) {
+            const dutyIndex = duties.indexOf(dutyKey);
+            return COLOR_PALETTE[dutyIndex % COLOR_PALETTE.length] || '';
+        }
 
-        // --- RENDER FUNCTIONS (Yearly, Monthly, Weekly) ---
-        function renderYearlyView() {
+        // --- RENDER VIEW FUNCTIONS ---
+        function renderYearlyView() { 
+            const year = parseInt(yearSelector.value) - 543;
             const grid = document.getElementById('yearly-grid');
             const selector = document.getElementById('yearly-pharmacist-selector');
-            const allNames = Array.from(nameInputs).map(input => input.value.trim());
+            if (pharmacistNames.length === 0) return;
             const selectedPharmacistIndex = selector.value ? parseInt(selector.value) : 0;
             grid.innerHTML = '';
             THAI_MONTHS.forEach((monthName, monthIndex) => {
@@ -292,18 +221,17 @@
                 const calendarGrid = document.createElement('div');
                 calendarGrid.className = 'calendar-grid';
                 THAI_DAYS_SHORT.forEach(day => calendarGrid.innerHTML += `<div class="day-header">${day}</div>`);
-                const firstDay = new Date(YEAR, monthIndex, 1);
-                const firstDayOfWeek = firstDay.getDay();
-                for (let i = 0; i < firstDayOfWeek; i++) { calendarGrid.innerHTML += `<div class="day-cell empty"></div>`; }
-                const daysInMonth = new Date(YEAR, monthIndex + 1, 0).getDate();
+                const firstDay = new Date(year, monthIndex, 1);
+                for (let i = 0; i < firstDay.getDay(); i++) { calendarGrid.innerHTML += `<div class="day-cell empty"></div>`; }
+                const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
                 for (let day = 1; day <= daysInMonth; day++) {
-                    const date = new Date(YEAR, monthIndex, day);
-                    const duties = getPharmacistDutyForDate(date, allNames);
+                    const date = new Date(year, monthIndex, day);
+                    const dutiesMap = getPharmacistDutyForDate(date);
                     let cellContent = `<div class="day-number">${day}</div>`;
-                    if (duties) {
-                        for (const duty in duties) {
-                            if (duties[duty] === allNames[selectedPharmacistIndex]) {
-                                cellContent += `<div class="duty-marker ${roles[duty]}">${DUTY_ABBR[duty]}</div>`;
+                    if (dutiesMap) {
+                        for (const duty in dutiesMap) {
+                            if (dutiesMap[duty] === pharmacistNames[selectedPharmacistIndex]) {
+                                cellContent += `<div class="duty-marker ${getRoleClass(duty)}">${duty.substring(0,3)}</div>`;
                                 break;
                             }
                         }
@@ -314,30 +242,31 @@
                 grid.appendChild(monthContainer);
             });
         }
-        function renderMonthlyView() {
+        function renderMonthlyView() { 
+            const year = parseInt(yearSelector.value) - 543;
             const selectedMonth = parseInt(document.getElementById('monthly-selector').value);
             const header = document.getElementById('monthly-table-header');
             const body = document.getElementById('monthly-table-body');
-            const allNames = Array.from(nameInputs).map(input => input.value.trim());
             header.innerHTML = ''; body.innerHTML = '';
-            const headerConfig = [ { key: 'Screener', display: 'Screener' }, { key: 'IPD', display: 'IPD' }, { key: 'Checker', display: 'Checker' }, { key: 'Dispense 1', display: 'Dispense' }, { key: 'Dispense 2', display: 'Dispense' }, { key: 'Other', display: 'Other' }];
+            
             let headerRow = '<tr><th>วันที่</th><th>วัน</th>';
-            headerConfig.forEach(h => headerRow += `<th>${h.display}</th>`);
+            duties.forEach(duty => headerRow += `<th>${duty}</th>`);
             headerRow += '</tr>';
             header.innerHTML = headerRow;
-            const daysInMonth = new Date(YEAR, selectedMonth + 1, 0).getDate();
+
+            const daysInMonth = new Date(year, selectedMonth + 1, 0).getDate();
             for (let day = 1; day <= daysInMonth; day++) {
-                const date = new Date(YEAR, selectedMonth, day);
+                const date = new Date(year, selectedMonth, day);
                 const dayOfWeek = date.getDay();
                 const row = document.createElement('tr');
                 if (dayOfWeek === 0 || dayOfWeek === 6) row.className = 'weekend-row';
                 row.innerHTML = `<td>${day}</td><td>${THAI_DAYS_SHORT[dayOfWeek]}</td>`;
-                const duties = getPharmacistDutyForDate(date, allNames);
-                headerConfig.forEach(h => {
+                const dutiesMap = getPharmacistDutyForDate(date);
+                duties.forEach(duty => {
                     const cell = document.createElement('td');
-                    if (duties && duties[h.key]) {
-                        cell.textContent = duties[h.key];
-                        cell.className = roles[h.key];
+                    if (dutiesMap && dutiesMap[duty]) {
+                        cell.textContent = dutiesMap[duty];
+                        cell.className = getRoleClass(duty);
                     } else { cell.textContent = '-'; }
                     row.appendChild(cell);
                 });
@@ -345,24 +274,27 @@
             }
         }
         function renderWeeklyView() {
+            const year = parseInt(yearSelector.value) - 543;
             const selectedWeekIndex = parseInt(document.getElementById('weekly-selector').value);
             const table = document.getElementById('weekly-table');
-            const allNames = Array.from(nameInputs).map(input => input.value.trim());
             table.innerHTML = '';
-            const dutiesOrder = ['Screener', 'IPD', 'Checker', 'Dispense 1', 'Dispense 2', 'Other'];
+            
             let headerHtml = '<thead><tr><th>หน้าที่</th>';
             for (let i = 0; i < 7; i++) {
-                const date = new Date(YEAR, 0, (selectedWeekIndex * 7) + i - new Date(YEAR, 0, 1).getDay() + 2);
+                const firstDayOfYear = new Date(year, 0, 1);
+                const date = new Date(year, 0, (selectedWeekIndex * 7) + i - firstDayOfYear.getDay() + 1);
                 headerHtml += `<th>${THAI_DAYS_FULL[date.getDay()]}<br><small>${date.getDate()}/${date.getMonth()+1}</small></th>`;
             }
             headerHtml += '</tr></thead>';
             table.innerHTML = headerHtml;
+
             let bodyHtml = '<tbody>';
-            dutiesOrder.forEach(duty => {
-                bodyHtml += `<tr><td class="duty-label ${roles[duty]}">${duty.includes('Dispense') ? 'Dispense' : duty}</td>`;
+            duties.forEach(duty => {
+                bodyHtml += `<tr><td class="duty-label ${getRoleClass(duty)}">${duty}</td>`;
                 for (let i = 0; i < 7; i++) {
-                    const date = new Date(YEAR, 0, (selectedWeekIndex * 7) + i - new Date(YEAR, 0, 1).getDay() + 2);
-                    const dutiesForDay = getPharmacistDutyForDate(date, allNames);
+                    const firstDayOfYear = new Date(year, 0, 1);
+                    const date = new Date(year, 0, (selectedWeekIndex * 7) + i - firstDayOfYear.getDay() + 1);
+                    const dutiesForDay = getPharmacistDutyForDate(date);
                     let phName = '-';
                     if (dutiesForDay && dutiesForDay[duty]) { phName = dutiesForDay[duty]; }
                     bodyHtml += `<td>${phName}</td>`;
@@ -372,122 +304,229 @@
             bodyHtml += '</tbody>';
             table.innerHTML += bodyHtml;
         }
-
-        // --- NEW: SUMMARY VIEW RENDER ---
-        function renderSummaryView() {
-            const summaryBody = document.getElementById('summary-table-body');
-            const allNames = Array.from(nameInputs).map(input => input.value.trim() || `ภก. ${Array.from(nameInputs).indexOf(this) + 1}`);
-
+        function renderSummaryView() { 
+            const year = parseInt(yearSelector.value) - 543;
+            const summaryTable = document.getElementById('summary-table');
             const summaryData = {};
-            allNames.forEach(name => {
-                summaryData[name] = { 'Screener': 0, 'IPD': 0, 'Checker': 0, 'Dispense': 0, 'Other': 0 };
+            pharmacistNames.forEach(name => {
+                summaryData[name] = {};
+                duties.forEach(key => summaryData[name][key] = 0);
             });
 
-            const date = new Date(YEAR, 0, 1);
-            while (date.getFullYear() === YEAR) {
-                const duties = getPharmacistDutyForDate(date, allNames);
-                if (duties) { // Is a weekday
-                    for (const dutyKey in duties) {
-                        const pharmacistName = duties[dutyKey];
+            const date = new Date(year, 0, 1);
+            while (date.getFullYear() === year) {
+                const dutiesMap = getPharmacistDutyForDate(date);
+                if (dutiesMap) {
+                    for (const dutyKey in dutiesMap) {
+                        const pharmacistName = dutiesMap[dutyKey];
                         if (summaryData[pharmacistName]) {
-                            const summaryKey = dutyKey.includes('Dispense') ? 'Dispense' : dutyKey;
-                            summaryData[pharmacistName][summaryKey]++;
+                            summaryData[pharmacistName][dutyKey]++;
                         }
                     }
                 }
                 date.setDate(date.getDate() + 1);
             }
+            
+            summaryTable.innerHTML = '';
+            let headerHtml = '<thead><tr><th>เภสัชกร</th>';
+            duties.forEach(key => headerHtml += `<th>${key}</th>`);
+            headerHtml += '</tr></thead>';
+            summaryTable.innerHTML = headerHtml;
 
-            summaryBody.innerHTML = '';
-            allNames.forEach(name => {
-                const row = document.createElement('tr');
-                let rowHtml = `<td>${name}</td>`;
-                const dutiesOrder = ['Screener', 'IPD', 'Checker', 'Dispense', 'Other'];
-                
-                dutiesOrder.forEach(duty => {
-                    const dayCount = summaryData[name][duty];
+            let bodyHtml = '<tbody>';
+            pharmacistNames.forEach(name => {
+                bodyHtml += `<tr><td>${name}</td>`;
+                duties.forEach(duty => {
+                    const dayCount = summaryData[name][duty] || 0;
                     let displayStr = '0 วัน';
                     if (dayCount > 0) {
                         const weekCount = Math.floor(dayCount / 5);
                         const remainingDays = dayCount % 5;
-                        if (weekCount > 0 && remainingDays > 0) {
-                            displayStr = `${weekCount} สัปดาห์ / ${remainingDays} วัน`;
-                        } else if (weekCount > 0) {
-                            displayStr = `${weekCount} สัปดาห์`;
-                        } else {
-                            displayStr = `${remainingDays} วัน`;
-                        }
+                        if (weekCount > 0 && remainingDays > 0) { displayStr = `${weekCount} สัปดาห์ / ${remainingDays} วัน`; }
+                        else if (weekCount > 0) { displayStr = `${weekCount} สัปดาห์`; }
+                        else { displayStr = `${remainingDays} วัน`; }
                     }
-                    rowHtml += `<td>${displayStr} (${dayCount} วัน)</td>`;
+                    bodyHtml += `<td>${displayStr} (${dayCount} วัน)</td>`;
                 });
-                row.innerHTML = rowHtml;
-                summaryBody.appendChild(row);
+                bodyHtml += '</tr>';
+            });
+            bodyHtml += '</tbody>';
+            summaryTable.innerHTML += bodyHtml;
+        }
+        function renderLegend() { 
+            const legendContainer = document.querySelector('.legend');
+            legendContainer.innerHTML = '';
+            duties.forEach((duty, index) => {
+                const legendItem = document.createElement('div');
+                legendItem.className = 'legend-item';
+                legendItem.innerHTML = `<div class="legend-color ${COLOR_PALETTE[index % COLOR_PALETTE.length]}"></div>${duty}`;
+                legendContainer.appendChild(legendItem);
             });
         }
-
-
-        // --- DATA SYNC & INITIALIZATION ---
-        function updateAllViews() {
+        function updateAllViews() { 
+            generateScheduleMatrix();
             const yearlyPhSelector = document.getElementById('yearly-pharmacist-selector');
-            const currentSelectedIndex = yearlyPhSelector.value;
-            yearlyPhSelector.innerHTML = '';
-            nameInputs.forEach((input, index) => {
+            const currentSelectedIndex = yearlyPhSelector ? yearlyPhSelector.value : 0;
+            if (yearlyPhSelector) yearlyPhSelector.innerHTML = '';
+            
+            pharmacistNames.forEach((name, index) => {
                 const option = document.createElement('option');
                 option.value = index;
-                option.textContent = input.value.trim() || `ภก. ${index + 1}`;
-                yearlyPhSelector.appendChild(option);
+                option.textContent = name || `ภก. ${index + 1}`;
+                if(yearlyPhSelector) yearlyPhSelector.appendChild(option);
             });
-            yearlyPhSelector.value = currentSelectedIndex;
+            if(yearlyPhSelector) yearlyPhSelector.value = currentSelectedIndex;
+            
+            renderLegend();
             renderYearlyView();
             renderMonthlyView();
             renderWeeklyView();
-            renderSummaryView(); // <-- Add summary to the update cycle
+            renderSummaryView();
         }
-
+        
+        // --- MODAL & SETTINGS LOGIC ---
+        function renderSettingsInputs(count) {
+            const defaultDuties = ['Screener', 'IPD', 'Checker', 'Other', 'Dispense 1', 'Dispense 2'];
+            dutyInputsGrid.innerHTML = '';
+            nameInputsGrid.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const dutyDiv = document.createElement('div');
+                dutyDiv.className = 'input-group';
+                const dutyName = duties[i] || defaultDuties[i] || `หน้าที่ ${i + 1}`;
+                dutyDiv.innerHTML = `<label>หน้าที่ ${i + 1}:</label><input type="text" class="duty-name" data-id="duty${i + 1}" value="${dutyName}">`;
+                dutyInputsGrid.appendChild(dutyDiv);
+                
+                const nameDiv = document.createElement('div');
+                nameDiv.className = 'input-group';
+                const phName = pharmacistNames[i] || `ภก. ${String.fromCharCode(65 + i)}`;
+                nameDiv.innerHTML = `<label>เภสัชกร ${i + 1}:</label><input type="text" class="pharmacist-name" data-id="ph${i + 1}" value="${phName}">`;
+                nameInputsGrid.appendChild(nameDiv);
+            }
+        }
+        function handlePersonnelUpdate() {
+            const newCount = parseInt(personnelCountInput.value);
+            if (newCount > 0) {
+                renderSettingsInputs(newCount);
+            }
+        }
         function generateShareLink() {
             let baseUrl = window.location.href.split('?')[0];
             const params = new URLSearchParams();
-            nameInputs.forEach(input => {
-                params.append(input.dataset.id, input.value.trim());
-            });
+            params.append('year', yearSelector.value);
+            const count = parseInt(personnelCountInput.value);
+            params.append('count', count);
+            
+            document.querySelectorAll('#duty-inputs-grid .duty-name').forEach(input => params.append(input.dataset.id, input.value.trim()));
+            document.querySelectorAll('#name-inputs-grid .pharmacist-name').forEach(input => params.append(input.dataset.id, input.value.trim()));
+
             const shareableLink = `${baseUrl}?${params.toString()}`;
-            prompt("คัดลอกลิงก์นี้เพื่อแชร์ให้ทีม:", shareableLink);
+            
+            navigator.clipboard.writeText(shareableLink).then(() => {
+                alert('คัดลอกลิงก์สำเร็จแล้ว!\nกำลังรีเฟรชหน้าเพื่อแสดงผลตารางใหม่');
+                window.location.href = shareableLink;
+            }, () => {
+                prompt("คัดลอกลิงก์นี้เพื่อแชร์ให้ทีม:", shareableLink);
+            });
+        }
+        
+        // --- INITIALIZATION ---
+        function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            if (!params.has('count')) {
+                // Load default settings
+                pharmacistCount = 6;
+                duties = ['Screener', 'IPD', 'Checker', 'Other', 'Dispense 1', 'Dispense 2'];
+                pharmacistNames = ['ภก. A', 'ภก. B', 'ภก. C', 'ภก. D', 'ภก. E', 'ภก. F'];
+            } else {
+                const yearFromUrl = params.get('year');
+                if (yearFromUrl) if (Array.from(yearSelector.options).some(opt => opt.value === yearFromUrl)) yearSelector.value = yearFromUrl;
+                
+                pharmacistCount = parseInt(params.get('count'));
+                duties = [];
+                for (let i = 0; i < pharmacistCount; i++) duties.push(params.get(`duty${i+1}`) || `หน้าที่ ${i+1}`);
+                pharmacistNames = [];
+                for (let i = 0; i < pharmacistCount; i++) pharmacistNames.push(params.get(`ph${i+1}`) || `ภก. ${String.fromCharCode(65 + i)}`);
+            }
+            document.getElementById('main-content').style.display = 'block';
         }
 
-        function loadNamesFromURL() {
-            const params = new URLSearchParams(window.location.search);
-            if (params.toString()) {
-                 nameInputs.forEach(input => {
-                    if (params.has(input.dataset.id)) {
-                        input.value = params.get(input.dataset.id);
-                    }
-                });
+        function populateYearSelector() { 
+            const currentCEYear = new Date().getFullYear();
+            for (let i = currentCEYear - 10; i <= currentCEYear + 10; i++) {
+                const option = document.createElement('option');
+                const yearBE = i + 543;
+                option.value = yearBE;
+                option.textContent = yearBE;
+                yearSelector.appendChild(option);
             }
+             yearSelector.value = currentCEYear + 543;
+        }
+        function populateSelectors(year) {
+            const monthlySelector = document.getElementById('monthly-selector');
+            const weeklySelector = document.getElementById('weekly-selector');
+            monthlySelector.innerHTML = '';
+            THAI_MONTHS.forEach((m, i) => monthlySelector.innerHTML += `<option value="${i}">${m}</option>`);
+
+            weeklySelector.innerHTML = '';
+            let weekCount = getWeekNumber(new Date(year, 11, 31));
+             if (new Date(year, 11, 31).getDay() < 4 && new Date(year, 11, 31).getDay() !== 0) {
+                 const firstDayWeek1 = new Date(year, 0, 1).getDay();
+                 if(firstDayWeek1 > 4 || firstDayWeek1 === 0) {
+                     weekCount = 53;
+                 } else {
+                     weekCount = 52;
+                 }
+            }
+
+            for(let i=0; i < weekCount; i++) {
+                 const firstDayOfWeek = new Date(year, 0, (i * 7) + 1);
+                 const date = new Date(firstDayOfWeek.setDate(firstDayOfWeek.getDate() - (firstDayOfWeek.getDay() || 7) + 1));
+                 weeklySelector.innerHTML += `<option value="${i}">สัปดาห์ที่ ${i+1} (เริ่ม ${date.getDate()}/${date.getMonth()+1})</option>`;
+            }
+
+            const today = new Date();
+            if (today.getFullYear() === year) {
+                monthlySelector.value = today.getMonth();
+                const weekVal = getWeekNumber(today) - 1;
+                if (weeklySelector.options[weekVal]) weeklySelector.value = weekVal;
+            } else {
+                monthlySelector.value = 0;
+                weeklySelector.value = 0;
+            }
+        }
+        
+        function handleYearChange() {
+            const yearBE = parseInt(yearSelector.value);
+            populateSelectors(yearBE - 543);
+            updateAllViews();
         }
 
         function initialize() {
-            loadNamesFromURL();
-            const yearlyPhSelector = document.getElementById('yearly-pharmacist-selector');
-            const monthlySelector = document.getElementById('monthly-selector');
-            const weeklySelector = document.getElementById('weekly-selector');
-            THAI_MONTHS.forEach((m, i) => monthlySelector.innerHTML += `<option value="${i}">${m}</option>`);
-            for(let i=0; i<53; i++) {
-                 const date = new Date(YEAR, 0, (i * 7) - new Date(YEAR, 0, 1).getDay() + 2);
-                 if(date.getFullYear() > YEAR) continue;
-                 weeklySelector.innerHTML += `<option value="${i}">สัปดาห์ที่ ${i+1} (เริ่ม ${date.getDate()}/${date.getMonth()+1})</option>`;
-            }
-            const today = new Date();
-            if (today.getFullYear() === YEAR) {
-                monthlySelector.value = today.getMonth();
-                weeklySelector.value = getWeekNumber(today) - 1;
-            }
-            navButtons.forEach(btn => btn.addEventListener('click', () => switchView(btn.id.replace('nav-', '') + '-view')));
-            nameInputs.forEach(input => input.addEventListener('input', updateAllViews));
-            yearlyPhSelector.addEventListener('change', renderYearlyView);
-            monthlySelector.addEventListener('change', renderMonthlyView);
-            weeklySelector.addEventListener('change', renderWeeklyView);
-            shareButton.addEventListener('click', generateShareLink);
+            populateYearSelector();
+            loadFromURL();
+            
+            const year = parseInt(yearSelector.value) - 543;
+            populateSelectors(year);
             updateAllViews();
+            switchView('yearly-view');
+            
+            // Setup Event Listeners
+            navButtons.forEach(btn => btn.addEventListener('click', () => switchView(btn.id.replace('nav-', '') + '-view')));
+            yearSelector.addEventListener('change', handleYearChange);
+            document.getElementById('yearly-pharmacist-selector').addEventListener('change', renderYearlyView);
+            document.getElementById('monthly-selector').addEventListener('change', renderMonthlyView);
+            document.getElementById('weekly-selector').addEventListener('change', renderWeeklyView);
+            
+            // Modal Listeners
+            settingsButton.addEventListener('click', () => {
+                personnelCountInput.value = pharmacistCount || 6;
+                renderSettingsInputs(personnelCountInput.value);
+                settingsModal.style.display = 'block';
+            });
+            closeModalButton.addEventListener('click', () => settingsModal.style.display = 'none');
+            window.addEventListener('click', (event) => { if (event.target == settingsModal) settingsModal.style.display = 'none'; });
+            personnelUpdateButton.addEventListener('click', handlePersonnelUpdate);
+            generateLinkButton.addEventListener('click', generateShareLink);
         }
 
         window.addEventListener('load', initialize);
